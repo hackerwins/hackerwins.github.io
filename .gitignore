@@ -27,3 +27,9 @@ Session.vim
 [._]*.un~
 
 # End of https://www.gitignore.io/api/vim,jekyll
+
+### Impeccable ###
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/

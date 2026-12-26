@@ -1,0 +1,17 @@
+# Lifelines of the diagram, left to right (keep five). A post sits on the first
+# topic that lists one of its tags, or on the last topic when none matches.
+- id: crdt
+  name: CRDT
+  tags: [crdt]
+- id: editor
+  name: 에디터
+  tags: [editor, summernote]
+- id: data-structure
+  name: 자료구조
+  tags: [data-structure, spreadsheet, formula, sql]
+- id: ml
+  name: ML
+  tags: [ML, CS229a, dls]
+- id: notes
+  name: 기록
+  tags: [retrospective, team, toy-project]

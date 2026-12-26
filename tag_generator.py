@@ -38,7 +38,9 @@ total_tags = set(total_tags)
 
 old_tags = glob.glob(tag_dir + '*.md')
 for tag in old_tags:
-    os.remove(tag)
+    # index.md is the hand-written list of all tags.
+    if os.path.basename(tag) != 'index.md':
+        os.remove(tag)
     
 if not os.path.exists(tag_dir):
     os.makedirs(tag_dir)

@@ -1,0 +1,60 @@
+{%- comment -%}
+Posts as events on the topic lifelines. An edge joins two rows only when the
+posts were written one right after the other.
+Params: posts, lead (large first row), years (mark each new year), single (one
+lifeline), here (url of the post being read).
+{%- endcomment -%}
+{%- assign lanes = "" | split: "" -%}
+{%- assign order = "" | split: "" -%}
+{%- for p in include.posts -%}
+  {%- include topic.html post=p -%}
+  {%- assign lanes = lanes | push: lane -%}
+  {%- for q in site.posts -%}
+    {%- if q.url == p.url -%}{%- assign order = order | push: forloop.index0 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign last_year = "" -%}
+<ol class="diagram{% if include.single %} diagram-single{% endif %}">
+{%- for p in include.posts -%}
+  {%- assign i = forloop.index0 -%}
+  {%- assign n = i | plus: 1 -%}
+  {%- assign lane = lanes[i] -%}
+  {%- assign t = site.data.topics[lane] -%}
+  {%- assign next = nil -%}
+  {%- assign successor = order[i] | plus: 1 -%}
+  {%- if order[n] == successor -%}{%- assign next = lanes[n] -%}{%- endif -%}
+  {%- assign is_lead = false -%}
+  {%- if include.lead and forloop.first -%}{%- assign is_lead = true -%}{%- endif -%}
+  {%- assign year = p.date | date: "%Y" -%}
+  {%- assign new_year = false -%}
+  {%- if include.years and year != last_year and is_lead == false -%}{%- assign new_year = true -%}{%- endif -%}
+  {%- assign last_year = year %}
+  <li class="event{% if is_lead %} event-lead{% endif %}{% if new_year %} event-year{% endif %}">
+    {% include lanes.html x=lane next=next single=include.single %}
+    {%- if new_year %}
+    <h2 class="year">{{ year }}</h2>
+    {%- endif %}
+    {%- if p.url == include.here %}
+    <div class="event-text" aria-current="true">
+      <span class="event-title">{{ p.title | escape }}</span>
+      <span class="event-meta">지금 읽는 글</span>
+    </div>
+    {%- else %}
+    <a class="event-text" href="{{ p.url | relative_url }}">
+      <span class="event-title">{{ p.title | escape }}</span>
+      {%- if is_lead %}
+        {%- assign excerpt = p.description -%}
+        {%- unless excerpt -%}
+          {%- assign paragraphs = p.content | split: "<p>" -%}
+          {%- if paragraphs.size > 1 -%}{%- assign excerpt = paragraphs[1] | split: "</p>" | first | strip_html | normalize_whitespace | truncate: 160 -%}{%- endif -%}
+        {%- endunless -%}
+        {%- if excerpt %}
+      <span class="event-excerpt">{{ excerpt }}</span>
+        {%- endif %}
+      {%- endif %}
+      <span class="event-meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y. %-m. %-d." }}</time><span>{{ t.name }}</span></span>
+    </a>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ol>

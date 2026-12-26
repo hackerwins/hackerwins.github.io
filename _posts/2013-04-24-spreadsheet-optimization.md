@@ -3,7 +3,7 @@ layout: post
 title:  "스프레드시트 최적화하기"
 date:   2013-04-24 09:00:00 +0900
 categories: spreadsheet
-tags: spreadsheet
+tags: spreadsheet cs
 ---
 
 웹 오피스에서 스프레드시트 개발에 참여했을 때, 최적화 작업을 진행했다. 스프레드시트는 한 명의 사용자도 대량의 데이터를 입력할 수 있어서 최적화는 필수였다.

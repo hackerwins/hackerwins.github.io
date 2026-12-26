@@ -33,14 +33,8 @@ GEM
       webrick (~> 1.7)
     jekyll-feed (0.13.0)
       jekyll (>= 3.7, < 5.0)
-    jekyll-paginate (1.1.0)
     jekyll-redirect-from (0.16.0)
       jekyll (>= 3.3, < 5.0)
-    jekyll-remote-theme (0.4.2)
-      addressable (~> 2.0)
-      jekyll (>= 3.5, < 5.0)
-      jekyll-sass-converter (>= 1.0, <= 3.0.0, != 2.0.0)
-      rubyzip (>= 1.3.0, < 3.0)
     jekyll-sass-converter (3.0.0)
       sass-embedded (~> 1.54)
     jekyll-seo-tag (2.6.1)
@@ -66,7 +60,6 @@ GEM
     rexml (3.3.3)
       strscan
     rouge (4.3.0)
-    rubyzip (2.3.0)
     safe_yaml (1.0.5)
     sass-embedded (1.63.6)
       google-protobuf (~> 3.23)
@@ -83,9 +76,7 @@ PLATFORMS
 DEPENDENCIES
   jekyll (~> 4.3.3)
   jekyll-feed (~> 0.6)
-  jekyll-paginate
   jekyll-redirect-from
-  jekyll-remote-theme
   jekyll-seo-tag
   tzinfo-data
 

@@ -3,7 +3,7 @@ layout: post
 title:  "High Responsiveness for Group Editing CRDTs 요약"
 date:   2018-09-14 10:00:00 +0900
 categories: paper
-tags: crdt paper
+tags: crdt paper cs
 ---
 
 > "High Responsiveness for Group Editing CRDTs." 읽으면서 정리한 내용

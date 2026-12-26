@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T01:16:13+00:00",
+  "title": "Design System: hackerwins blog",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "바탕",
+        "canonical": "#1c1610",
+        "tonalRamp": [
+          "oklch(15% 0.006 67)",
+          "oklch(27% 0.010 67)",
+          "oklch(38% 0.013 67)",
+          "oklch(50% 0.015 67)",
+          "oklch(61% 0.015 67)",
+          "oklch(73% 0.011 67)",
+          "oklch(84% 0.007 67)",
+          "oklch(95% 0.002 67)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "잉크",
+        "canonical": "#fffaf0",
+        "tonalRamp": [
+          "oklch(15% 0.006 85)",
+          "oklch(27% 0.009 85)",
+          "oklch(38% 0.013 85)",
+          "oklch(50% 0.014 85)",
+          "oklch(61% 0.014 85)",
+          "oklch(73% 0.011 85)",
+          "oklch(84% 0.006 85)",
+          "oklch(95% 0.002 85)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "옅은 잉크",
+        "canonical": "#c9b9a2",
+        "tonalRamp": [
+          "oklch(15% 0.015 77)",
+          "oklch(27% 0.024 77)",
+          "oklch(38% 0.033 77)",
+          "oklch(50% 0.036 77)",
+          "oklch(61% 0.036 77)",
+          "oklch(73% 0.027 77)",
+          "oklch(84% 0.016 77)",
+          "oklch(95% 0.005 77)"
+        ]
+      },
+      "edge": {
+        "role": "primary",
+        "displayName": "연결선 주황",
+        "canonical": "#e08a3a",
+        "tonalRamp": [
+          "oklch(15% 0.056 60)",
+          "oklch(27% 0.091 60)",
+          "oklch(38% 0.126 60)",
+          "oklch(50% 0.140 60)",
+          "oklch(61% 0.140 60)",
+          "oklch(73% 0.105 60)",
+          "oklch(84% 0.063 60)",
+          "oklch(95% 0.021 60)"
+        ]
+      },
+      "here": {
+        "role": "secondary",
+        "displayName": "현재 위치 연두",
+        "canonical": "#a0c078",
+        "tonalRamp": [
+          "oklch(15% 0.041 128)",
+          "oklch(27% 0.067 128)",
+          "oklch(38% 0.093 128)",
+          "oklch(50% 0.103 128)",
+          "oklch(61% 0.103 128)",
+          "oklch(73% 0.077 128)",
+          "oklch(84% 0.046 128)",
+          "oklch(95% 0.015 128)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "물든 바탕",
+        "canonical": "#2b221a",
+        "tonalRamp": [
+          "oklch(15% 0.008 63)",
+          "oklch(27% 0.013 63)",
+          "oklch(38% 0.018 63)",
+          "oklch(50% 0.020 63)",
+          "oklch(61% 0.020 63)",
+          "oklch(73% 0.015 63)",
+          "oklch(84% 0.009 63)",
+          "oklch(95% 0.003 63)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "표 선",
+        "canonical": "#4a3c2e",
+        "tonalRamp": [
+          "oklch(15% 0.012 67)",
+          "oklch(27% 0.020 67)",
+          "oklch(38% 0.027 67)",
+          "oklch(50% 0.030 67)",
+          "oklch(61% 0.030 67)",
+          "oklch(73% 0.023 67)",
+          "oklch(84% 0.014 67)",
+          "oklch(95% 0.005 67)"
+        ]
+      },
+      "syntax-keyword": {
+        "role": "neutral",
+        "displayName": "코드 키워드",
+        "canonical": "#f4c95d",
+        "tonalRamp": [
+          "oklch(15% 0.054 87)",
+          "oklch(27% 0.087 87)",
+          "oklch(38% 0.121 87)",
+          "oklch(50% 0.134 87)",
+          "oklch(61% 0.134 87)",
+          "oklch(73% 0.101 87)",
+          "oklch(84% 0.060 87)",
+          "oklch(95% 0.020 87)"
+        ]
+      },
+      "syntax-literal": {
+        "role": "neutral",
+        "displayName": "코드 값",
+        "canonical": "#f0a868",
+        "tonalRamp": [
+          "oklch(15% 0.047 61)",
+          "oklch(27% 0.076 61)",
+          "oklch(38% 0.105 61)",
+          "oklch(50% 0.117 61)",
+          "oklch(61% 0.117 61)",
+          "oklch(73% 0.088 61)",
+          "oklch(84% 0.053 61)",
+          "oklch(95% 0.018 61)"
+        ]
+      },
+      "syntax-name": {
+        "role": "neutral",
+        "displayName": "코드 이름",
+        "canonical": "#9fcfc4",
+        "tonalRamp": [
+          "oklch(15% 0.021 179)",
+          "oklch(27% 0.034 179)",
+          "oklch(38% 0.047 179)",
+          "oklch(50% 0.053 179)",
+          "oklch(61% 0.053 179)",
+          "oklch(73% 0.039 179)",
+          "oklch(84% 0.024 179)",
+          "oklch(95% 0.008 179)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "화면 제목과 홈의 최신 글 제목"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "본문 h2와 목록의 연도"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "목록의 글 제목"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "본문"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "날짜, 주제 이름, 목차, 바닥글"
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "코드"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "dot-ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "점의 크기 변화(0.25s)와 화면 전환의 이동(0.55s)"
+      },
+      {
+        "name": "toc-duration",
+        "value": ".2s",
+        "purpose": "목차 현재 절의 점"
+      },
+      {
+        "name": "tip-duration",
+        "value": ".15s",
+        "purpose": "말풍선 표시"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "시간선 그림",
+      "kind": "custom",
+      "refersTo": "event-title",
+      "description": "글 목록. 이어서 쓴 글만 연결선으로 잇는다.",
+      "html": "<ol class=\"ds-diagram\"><li class=\"ds-event\"><span class=\"ds-lanes\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\"><path d=\"M70 0L70 100\"/></svg><i class=\"ds-dot\" style=\"left:70%\"></i></span><a class=\"ds-event-text\" href=\"#\"><span class=\"ds-event-title\">CS229a - Week 2</span><span class=\"ds-event-meta\">ML</span></a></li><li class=\"ds-event\"><span class=\"ds-lanes\" aria-hidden=\"true\"><i class=\"ds-dot\" style=\"left:70%\"></i></span><a class=\"ds-event-text\" href=\"#\"><span class=\"ds-event-title\">CS229a - Week 1</span><span class=\"ds-event-meta\">ML</span></a></li><li class=\"ds-event\"><span class=\"ds-lanes\" aria-hidden=\"true\"><i class=\"ds-dot\" style=\"left:30%\"></i></span><a class=\"ds-event-text\" href=\"#\"><span class=\"ds-event-title\">아는만큼 Search tree</span><span class=\"ds-event-meta\">자료구조</span></a></li></ol>",
+      "css": ".ds-diagram{position:relative;margin:0;padding:0;list-style:none;color:#fffaf0;font-family:\"Gothic A1\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;}.ds-diagram::before{content:\"\";position:absolute;inset:0 auto 0 0;width:180px;background:linear-gradient(90deg,transparent calc(50% - 1px),#fffaf0 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 0/20% 100%}.ds-event{--y:calc(1.25rem + .7 * 1.375rem);display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:2rem}.ds-lanes{position:relative}.ds-lanes svg{position:absolute;left:0;top:var(--y);width:100%;height:100%;overflow:visible}.ds-lanes path{stroke:#e08a3a;stroke-width:3px;vector-effect:non-scaling-stroke}.ds-dot{position:absolute;z-index:1;top:var(--y);width:18px;height:18px;border-radius:50%;background:#e08a3a;translate:-50% -50%;transition:scale .25s cubic-bezier(.16,1,.3,1),background-color .25s}.ds-event-text{display:block;padding-block:1.25rem;color:inherit;text-decoration:none}.ds-event-title{display:block;font-size:1.375rem;font-weight:700;line-height:1.4}.ds-event-meta{color:#c9b9a2;font-size:.9375rem;line-height:1.8}.ds-event-text:hover .ds-event-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}.ds-event:has(a:hover) .ds-dot,.ds-event:has(a:focus-visible) .ds-dot{background:#a0c078;scale:1.5}.ds-event-text:focus-visible{outline:3px solid #e08a3a;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-dot{transition:none}}"
+    },
+    {
+      "name": "현재 위치 점",
+      "kind": "custom",
+      "refersTo": "dot-here",
+      "description": "글 화면에서 지금 읽는 글.",
+      "html": "<i class=\"ds-here\" role=\"img\" aria-label=\"지금 읽는 글\"></i>",
+      "css": ".ds-here{display:block;width:28px;height:28px;border-radius:50%;background:#a0c078}"
+    },
+    {
+      "name": "사이트 메뉴",
+      "kind": "nav",
+      "description": "현재 메뉴에 연두 밑줄이 있다.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">글</a><a href=\"#\">태그</a><a href=\"#\">소개</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2.25rem;font-family:\"Gothic A1\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;font-weight:700}.ds-nav a{padding-block:.5rem;color:#fffaf0;text-decoration:none}.ds-nav a:hover{text-decoration:underline}.ds-nav [aria-current]{text-decoration:underline;text-decoration-color:#a0c078;text-decoration-thickness:3px;text-underline-offset:.4em}.ds-nav a:focus-visible{outline:3px solid #e08a3a;outline-offset:3px}"
+    },
+    {
+      "name": "목차",
+      "kind": "nav",
+      "description": "본문 옆을 따라오며 현재 절을 표시한다.",
+      "html": "<nav class=\"ds-toc\"><ol><li><a href=\"#\">Binary search tree</a></li><li><a href=\"#\" aria-current=\"true\">Self-balancing BST</a></li><li><a href=\"#\">마무리</a></li></ol></nav>",
+      "css": ".ds-toc{font-family:\"Gothic A1\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;font-size:.9375rem;line-height:1.5}.ds-toc ol{position:relative;margin:0;padding:0 0 0 36px;list-style:none}.ds-toc ol::before{content:\"\";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#fffaf0}.ds-toc a{position:relative;display:block;padding-block:.375rem;color:#fffaf0;text-decoration:none}.ds-toc a:hover{text-decoration:underline}.ds-toc a::before{content:\"\";position:absolute;left:-33px;top:calc(.375rem + .75em - 6px);width:12px;height:12px;border-radius:50%;background:#e08a3a;transition:background-color .2s,scale .2s}.ds-toc [aria-current]{font-weight:700}.ds-toc [aria-current]::before{background:#a0c078;scale:1.4}.ds-toc a:focus-visible{outline:3px solid #e08a3a;outline-offset:3px}"
+    },
+    {
+      "name": "제목 말풍선",
+      "kind": "custom",
+      "refersTo": "tip",
+      "description": "앞뒤 글 그림의 hover와 포커스에서 나온다.",
+      "html": "<span class=\"ds-tip\">DB를 이용한 Pagination</span>",
+      "css": ".ds-tip{display:inline-block;padding:.375rem .75rem;background:#fffaf0;color:#1c1610;font-family:\"Gothic A1\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;font-size:.9375rem;line-height:1.45}"
+    },
+    {
+      "name": "코드 블록",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "본문 코드. 넘치면 안에서 가로로 스크롤한다.",
+      "html": "<pre class=\"ds-code\"><code><b>def</b> <span>search</span>(key):\n    <b>return</b> <i>1</i></code></pre>",
+      "css": ".ds-code{margin:0;padding:1.25rem 1.5rem;overflow-x:auto;background:#2b221a;color:#fffaf0;font:.9375rem/1.6 Menlo,Consolas,\"Courier New\",monospace}.ds-code b{color:#f4c95d}.ds-code span{color:#a0c078}.ds-code i{color:#f0a868;font-style:normal}"
+    }
+  ],
+  "narrative": {
+    "northStar": "글쓰기의 space-time diagram",
+    "overview": "분산 시스템 논문의 그림을 블로그 구조로 쓴다. 주제는 세로 시간선, 글은 그 위의 점, 연결선은 글을 쓴 순서다. 그림은 장식이 아니라 글 목록이자 내비게이션이다.\n\n짙은 갈색 바탕에 밝은 선과 주황 점만 두고, 연두는 독자의 위치를 알린다. 글 목록은 카드로 묶지 않고 페이지로 나누지 않는다. 시간선 하나가 첫 글부터 마지막 글까지 이어진다.",
+    "keyCharacteristics": [
+      "시간선 다섯 개가 홈, 태그별 목록, 글 화면에서 같은 순서로 나온다.",
+      "점의 높이가 글 제목의 높이와 같다.",
+      "그림자와 둥근 상자가 없고, 둥근 것은 점뿐이다.",
+      "큰 제목과 넓은 여백으로 위계를 만든다."
+    ],
+    "rules": [
+      {
+        "name": "The 현재 위치 Rule",
+        "body": "연두는 \"지금 여기\"를 뜻한다. 예외는 점의 hover와 포커스뿐이며, 강조나 장식에는 쓰지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The 점과 제목 Rule",
+        "body": "점의 중심은 제목 첫 줄의 가운데와 같은 높이다. 행은 자기 점의 높이를 `--y`, 다음 행의 점 높이를 `--next-y`로 가진다. 제목 크기나 행 여백을 바꾸면 두 값의 계산식도 함께 맞춘다.",
+        "section": "layout"
+      },
+      {
+        "name": "The 쓴 순서 Rule",
+        "body": "연결선은 바로 이어서 쓴 두 글만 잇는다. 태그별 목록과 관련 글처럼 중간 글이 빠진 곳에서는 선을 긋지 않는다.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** 새 목록 화면은 `_includes/diagram.html`로 그린다.",
+      "**Do** 주제를 바꿀 때는 `_data/topics.yml`만 고치고 다섯 개를 유지한다.",
+      "**Do** 현재 위치는 `aria-current`로 표시하고 색을 거기에 연결한다.",
+      "**Do** 좁은 화면에서도 시간선 다섯 개를 남긴다."
+    ],
+    "donts": [
+      "**Don't** 이어서 쓰지 않은 글을 연결선으로 잇지 않는다.",
+      "**Don't** 연두(#a0c078)를 버튼, 배지, 글자 강조에 쓰지 않는다.",
+      "**Don't** 글 목록을 카드로 묶거나 페이지로 나누지 않는다.",
+      "**Don't** 그림자나 둥근 모서리 상자를 더하지 않는다."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "001bbdacd4bfd79d7fa39611c8c900b70e7bbc8e5591e4b97cf361db9086df34"
+  }
+}

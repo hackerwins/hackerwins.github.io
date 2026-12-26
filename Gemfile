@@ -11,9 +11,6 @@ ruby RUBY_VERSION
 # Happy Jekylling!
 gem "jekyll", "~> 4.3.3"
 
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
-gem "jekyll-remote-theme"
-gem "jekyll-paginate"
 gem "jekyll-seo-tag"
 gem "jekyll-redirect-from"
 
