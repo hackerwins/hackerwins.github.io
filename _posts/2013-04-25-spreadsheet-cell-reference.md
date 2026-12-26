@@ -3,7 +3,7 @@ layout: post
 title:  "스프레드시트 셀 참조 처리하기"
 date:   2013-04-25 09:00:00 +0900
 categories: spreadsheet
-tags: spreadsheet formula data-structure
+tags: spreadsheet formula data-structure cs
 ---
 
 # 스프레드시트

@@ -3,7 +3,7 @@ layout: post
 title:  "DB를 이용한 Pagination"
 date:   2019-05-24 13:54:00 +0900
 categories: note
-tags: sql data-structure
+tags: sql data-structure cs
 ---
 
 # 게시판 만들기

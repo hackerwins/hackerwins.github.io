@@ -3,7 +3,7 @@ layout: post
 title:  "A Conflict-Free Replicated JSON Datatype 요약"
 date:   2018-10-26 13:14:00 +0900
 categories: paper
-tags: crdt paper
+tags: crdt paper cs
 ---
 
 > "A Conflict-Free Replicated JSON Datatype" 읽으면서 정리한 내용

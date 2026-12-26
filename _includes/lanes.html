@@ -1,0 +1,12 @@
+{%- comment -%}
+One row of the diagram: the event dot and a straight edge down to the next dot.
+Params: x (this lane), next (lane of the next event, or nil for no edge),
+single (draw one centred lifeline instead of five). The lifelines run behind all
+rows in CSS.
+{%- endcomment -%}
+{%- assign x = include.x | times: 20 | plus: 10 -%}
+{%- if include.next -%}{%- assign x2 = include.next | times: 20 | plus: 10 -%}{%- endif -%}
+{%- if include.single -%}{%- assign x = 50 -%}{%- assign x2 = 50 -%}{%- endif -%}
+<span class="lanes" aria-hidden="true">
+{%- if include.next -%}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="edge" d="M{{ x }} 0L{{ x2 }} 100"/></svg>{%- endif -%}
+<i class="dot" style="left:{{ x }}%"></i></span>

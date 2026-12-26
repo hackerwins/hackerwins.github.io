@@ -14,13 +14,20 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: hackerwins blog
+lang: ko
 description: >- # this means to ignore newlines until "baseurl:"
   Done is better than perfect.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
-# Google Analytics
-google_analytics: UA-42438082-2
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty turns analytics off.
+google_analytics: ""
+
+# Yorkie Widgets: comments and view counts. Empty turns the widgets off.
+# Copy the project's public API key from the Yorkie Dashboard, and add this
+# site's origin to the project's Allowed Origins.
+yorkie:
+  api_key: "KsShFf3A82YXktc4mm8jpy"
 
 author:
   name: hackerwins
@@ -28,21 +35,17 @@ author:
 
 # Build settings
 markdown: kramdown
-remote_theme: chesterhow/tale
 
 plugins:
   - jekyll-feed
-  - jekyll-paginate
   - jekyll-seo-tag
-  - jekyll-remote-theme
   - jekyll-redirect-from
 
 # Permalinks
 permalink:      /:year-:month-:day/:title
-paginate:       5
 
 # Excludes
-exclude: [ Gemfile, Gemfile.lock, tale.gemspec ]
+exclude: [ Gemfile, Gemfile.lock, README.md, PRODUCT.md, DESIGN.md, tag_generator.py ]
 
 # Tagging
 tag_page_layout: tag_page

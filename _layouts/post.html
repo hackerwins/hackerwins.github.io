@@ -1,46 +1,128 @@
 ---
 layout: default
 ---
+{%- comment -%} The page title owns h1, so posts that open sections with h1 move down a level. {%- endcomment -%}
+{%- assign body = content -%}
+{%- if content contains '<h1' -%}
+  {%- assign body = content | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -%}
+{%- endif -%}
+{%- assign opening = body | split: '</h2>' | first -%}
+{%- assign opening_text = opening | strip_html | strip -%}
+{%- assign title_text = page.title | escape -%}
+{%- if opening_text == title_text or opening_text == page.title -%}
+  {%- assign opening = opening | append: '</h2>' -%}
+  {%- assign body = body | remove_first: opening -%}
+{%- endif -%}
 
-<div class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <div class="post-line"></div>
-  <div class="post-info">
-    <span>Written by</span>
-    {% if page.author %}
-        {{ page.author }}
-    {% else %}
-        {{ site.author.name }}
-    {% endif %}
+{%- assign parts = body | split: '<h2 id="' -%}
+{%- capture toc -%}
+  {%- for part in parts offset: 1 -%}
+    {%- assign id = part | split: '"' | first -%}
+    {%- assign tail = part | split: '</h2>' | first -%}
+    {%- capture lead_in -%}{{ id }}">{%- endcapture -%}
+    <li><a href="#{{ id }}">{{ tail | remove_first: lead_in | strip_html }}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign has_toc = false -%}
+{%- if parts.size > 2 -%}{%- assign has_toc = true -%}{%- endif -%}
 
-    {% if page.date %}
-      <span>on&nbsp;</span><time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
-    {% endif %}
-    <br>
-    <br>
-    <div class="tag-cloud">
-      {% for tag in page.tags %}
-        {% capture tag_name %}{{ tag }}{% endcapture %}
-        <a href="/{{ site.tag_page_dir }}/{{ tag_name }}"><nobr>{{ tag_name }}</nobr></a>&nbsp;
-      {% endfor %}
+{%- comment -%} Neighbours in writing order, newest first, like the list. {%- endcomment -%}
+{%- assign at = 0 -%}
+{%- for p in site.posts -%}{%- if p.url == page.url -%}{%- assign at = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign from = at | minus: 3 -%}
+{%- if from < 0 -%}{%- assign from = 0 -%}{%- endif -%}
+{%- assign last_from = site.posts.size | minus: 7 -%}
+{%- if last_from < 0 -%}{%- assign last_from = 0 -%}{%- endif -%}
+{%- if from > last_from -%}{%- assign from = last_from -%}{%- endif -%}
+
+{%- assign lanes = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- include topic.html post=p -%}
+  {%- assign lanes = lanes | push: lane -%}
+{%- endfor -%}
+
+{%- comment -%} Two newer and two older posts on the same lifeline. {%- endcomment -%}
+{%- assign newer = "" | split: "" -%}{%- assign older = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- assign i = forloop.index0 -%}
+  {%- if lanes[i] == lanes[at] -%}
+    {%- if i < at -%}{%- assign newer = newer | push: p -%}
+    {%- elsif i > at and older.size < 2 -%}{%- assign older = older | push: p -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign skip = newer.size | minus: 2 -%}
+{%- if skip < 0 -%}{%- assign skip = 0 -%}{%- endif -%}
+{%- assign newer = newer | slice: skip, 2 -%}
+{%- assign here = site.posts | slice: at, 1 -%}
+{%- assign related = newer | concat: here | concat: older -%}
+{%- assign lane = lanes[at] -%}{%- assign topic = site.data.topics[lane] -%}
+{%- comment -%} From the file name: page.date shifts with the build time zone. {%- endcomment -%}
+{%- assign doc_key = page.path | split: "/" | last | remove: ".md" -%}
+
+<article class="reading">
+  <header class="post-head">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+      {%- for tag in page.tags %}
+      <a href="{{ '/tags/' | append: tag | relative_url }}">{{ tag }}</a>
+      {%- endfor %}
+      {%- if site.yorkie.api_key and site.yorkie.api_key != "" %}
+      <yorkie-counter api-key="{{ site.yorkie.api_key }}" document-key="views-{{ doc_key }}" theme="dark"></yorkie-counter>
+      {%- endif %}
+    </p>
+  </header>
+
+  <aside class="rail">
+    {% include lane_names.html %}
+    <nav class="around" aria-label="앞뒤로 쓴 글">
+    {%- for p in site.posts offset: from limit: 7 -%}
+      {%- assign i = forloop.index0 | plus: from -%}
+      {%- assign n = i | plus: 1 -%}
+      {%- assign lane = lanes[i] -%}
+      {%- assign next = nil -%}
+      {%- unless forloop.last -%}{%- assign next = lanes[n] -%}{%- endunless -%}
+      {%- assign distance = i | minus: at | abs %}
+      <a href="{{ p.url | relative_url }}"{% if i == at %} aria-current="page"{% endif %}{% if distance > 1 %} class="far"{% endif %}>
+        {%- include lanes.html x=lane next=next -%}
+        <span class="tip">{% if i == at %}지금 읽는 글{% else %}{{ p.title | escape }}{% endif %}</span>
+      </a>
+    {%- endfor %}
+    </nav>
+    <dl class="near">
+      {%- if page.next %}
+      <div><dt>다음에 쓴 글</dt><dd><a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></dd></div>
+      {%- endif %}
+      {%- if page.previous %}
+      <div><dt>전에 쓴 글</dt><dd><a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></dd></div>
+      {%- endif %}
+    </dl>
+    {%- if has_toc %}
+    <nav class="toc" aria-label="목차"><ol>{{ toc }}</ol></nav>
+    {%- endif %}
+  </aside>
+
+  <div class="post-body">
+    {%- if has_toc %}
+    <details class="toc-inline"><summary>목차</summary><ol>{{ toc }}</ol></details>
+    {%- endif %}
+
+    <div class="prose">
+{{ body }}
     </div>
-    <br>
+
+    {%- if related.size > 1 %}
+    <section class="related">
+      <h2>{{ topic.name }} 글 더 읽기</h2>
+      {% include diagram.html posts=related single=true here=page.url %}
+    </section>
+    {%- endif %}
+
+    {%- if site.yorkie.api_key and site.yorkie.api_key != "" %}
+    <section class="comments">
+      <h2>댓글</h2>
+      <yorkie-comments api-key="{{ site.yorkie.api_key }}" document-key="comments-{{ doc_key }}" theme="dark"></yorkie-comments>
+    </section>
+    {%- endif %}
   </div>
-
-
-  {{ content }}
-
-</div>
-
-{% include disqus_comments.html %}
-
-<div class="pagination">
-  {% if page.next.url %}
-    <a href="{{ page.next.url | prepend: site.baseurl }}" class="left arrow">&#8592;</a>
-  {% endif %}
-  {% if page.previous.url %}
-    <a href="{{ page.previous.url | prepend: site.baseurl }}" class="right arrow">&#8594;</a>
-  {% endif %}
-
-  <a href="#" class="top">Top</a>
-</div>
+</article>

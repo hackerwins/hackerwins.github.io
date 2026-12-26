@@ -54,6 +54,17 @@ tags: [태그1, 태그2]
 $ python tag_generator.py
 ```
 
+### 주제 시간선
+
+글은 태그에 따라 다섯 주제의 시간선 중 하나에 놓입니다. 새 태그는 `_data/topics.yml`에서 맞는 주제의 `tags`에 추가합니다. 추가하지 않은 태그만 있는 글은 마지막 주제(기록)에 놓입니다.
+
+### 댓글, 조회수, 방문 통계
+
+`_config.yml`에 값을 넣으면 켜집니다. 비워 두면 화면에 나오지 않습니다.
+
+- `yorkie.api_key`: Yorkie Dashboard의 공개 API 키. 프로젝트의 Allowed Origins에 `https://hackerwins.github.io`와 로컬 미리보기용 `http://localhost:4000`을 등록합니다.
+- `google_analytics`: GA4 측정 ID (`G-`로 시작)
+
 ### 블로그 배포하기
 
 1. 변경사항을 커밋합니다.
@@ -66,7 +77,7 @@ $ git commit -m "커밋 메시지"
 2. 변경사항을 푸시합니다.
 
 ```bash
-$ git push origin main
+$ git push origin master
 ```
 
 3. 블로그가 배포됩니다.

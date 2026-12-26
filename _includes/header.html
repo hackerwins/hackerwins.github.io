@@ -1,0 +1,9 @@
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="masthead">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="사이트">
+    <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>글</a>
+    <a href="{{ '/tags/' | relative_url }}"{% if page.url contains "/tags/" %} aria-current="page"{% endif %}>태그</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>소개</a>
+  </nav>
+</header>

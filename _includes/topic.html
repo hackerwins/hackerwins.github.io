@@ -1,0 +1,14 @@
+{%- comment -%} Sets `lane` (index) and `topic` for include.post. {%- endcomment -%}
+{%- assign lane = site.data.topics.size | minus: 1 -%}
+{%- assign topic_found = false -%}
+{%- for t in site.data.topics -%}
+  {%- unless topic_found -%}
+    {%- for tag in include.post.tags -%}
+      {%- if t.tags contains tag -%}
+        {%- assign lane = forloop.parentloop.index0 -%}
+        {%- assign topic_found = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign topic = site.data.topics[lane] -%}
