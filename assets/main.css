@@ -118,6 +118,14 @@ h1 { font-size: var(--display); font-weight: 800; line-height: 1.15; letter-spac
 .event-lead .event-excerpt { display: block; max-width: 38em; margin-block: 1.25rem .75rem; }
 
 .listing > .lane-names { position: sticky; top: 0; z-index: 2; width: var(--rail); background: var(--ground); }
+/* Beside the topic names, level with them. */
+.listing { position: relative; }
+.play { position: absolute; top: 0; left: calc(var(--rail) + var(--gap)); right: 0; display: flex; align-items: center; gap: 1rem; }
+.play yorkie-presence { flex: none; width: max-content; max-width: 100%; margin: 0; }
+.play p { margin: 0; color: var(--ink-soft); font-size: .9375rem; line-height: 1.4; }
+/* No drawing on touch screens, and nothing to explain until the widget loads. */
+.play yorkie-presence:not(:defined) + p { display: none; }
+@media (hover: none), (max-width: 1100px) { .play p { display: none; } }
 .listing-head { margin: 2.75rem 0 2rem calc(var(--rail) + var(--gap)); }
 .listing-head p { margin: .75rem 0 0; color: var(--ink-soft); }
 
@@ -185,7 +193,7 @@ h1 { font-size: var(--display); font-weight: 800; line-height: 1.15; letter-spac
 .related h2, .comments h2 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 800; }
 .related { --rail: 28px; --gap: 1.25rem; --title: 1.125rem; --pad: .875rem; }
 
-yorkie-comments, yorkie-counter {
+yorkie-comments, yorkie-counter, yorkie-presence {
   --yorkie-board-bg: var(--board);
   --yorkie-board-fg: var(--board-text);
   --yorkie-board-live: var(--here);
