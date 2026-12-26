@@ -25,7 +25,7 @@ hackerwins가 공부한 내용을 정리하고 기록하는 개인 블로그. 20
 ## Brand Commitments
 
 - 이름: hackerwins blog
-- 문구: "Done is better than perfect."
+- 문구: 없음. `_config.yml`의 `description`은 검색 결과와 링크 미리보기용이며 본문 화면에 표시하지 않는다.
 
 ## Evidence on Hand
 
