@@ -14,7 +14,9 @@
   {%- if content contains '\(' or content contains '\[' %}
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
   {%- endif %}
-  {%- if site.yorkie.api_key and site.yorkie.api_key != "" and page.layout == "post" %}
+  {%- assign widgets = false -%}
+  {%- if page.layout == "post" or page.layout == "home" -%}{%- assign widgets = true -%}{%- endif -%}
+  {%- if widgets and site.yorkie.api_key and site.yorkie.api_key != "" %}
   <script type="module" src="https://cdn.jsdelivr.net/npm/@yorkie-js/widgets@0.7.34/dist/yorkie-js-widgets.js"></script>
   {%- endif %}
   {%- if site.google_analytics and site.google_analytics != "" and jekyll.environment == "production" %}

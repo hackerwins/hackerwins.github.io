@@ -3,6 +3,12 @@ layout: default
 ---
 <div class="listing">
   <h1 class="sr-only">{{ site.title }} 글 목록</h1>
+  {%- if site.yorkie.api_key and site.yorkie.api_key != "" %}
+  <div class="play">
+    <yorkie-presence api-key="{{ site.yorkie.api_key }}" theme="dark" cursors ink area="main"></yorkie-presence>
+    <p>연필을 누르면 곧 사라지는 선을 함께 그릴 수 있습니다.</p>
+  </div>
+  {%- endif %}
   {% include lane_names.html %}
   {% include diagram.html posts=site.posts lead=true years=true %}
 </div>
